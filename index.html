@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Desechables Básicos - Catálogo & Promociones</title>
     
-    <!-- ETIQUETAS OPEN GRAPH PARA MINIATURA EN WHATSAPP Y REDES -->
+    <!-- ETIQUETAS OPEN GRAPH -->
     <meta property="og:title" content="Desechables Básicos | Catálogo Oficial">
     <meta property="og:description" content="Vasos, bandejas, servilletas y aluminio al por mayor y detalle en Santa Ana Norte. ¡Visítanos!">
     <meta property="og:image" content="https://iili.io/n52eJNn.jpg">
@@ -79,7 +79,7 @@
         <!-- 2. VISTA DE LA PÁGINA TERMINADA -->
         <div id="vista-terminada" class="space-y-6">
             
-            <!-- CARRUSEL DE BANNERS PROMOCIONALES -->
+            <!-- CARRUSEL DE BANNERS -->
             <div class="relative w-full rounded-2xl overflow-hidden shadow-xl bg-verdeOscuro group">
                 <div id="carrusel-slides-container" class="relative h-56 sm:h-72 md:h-96 w-full flex transition-transform duration-500 ease-out"></div>
 
@@ -164,7 +164,7 @@
         </div>
     </footer>
 
-    <!-- MODAL PANEL ADMIN E INVENTARIO -->
+    <!-- MODAL PANEL ADMIN -->
     <div id="modal-admin" class="fixed inset-0 bg-black/60 hidden flex justify-center items-center z-50 p-4">
         <div class="bg-white rounded-xl shadow-xl max-w-3xl w-full p-6 relative max-h-[90vh] overflow-y-auto">
             <button onclick="cerrarAdminModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
@@ -176,14 +176,14 @@
                 <button onclick="verificarAdmin()" class="w-full bg-verdeOscuro text-amarilloLogo py-2 rounded-lg font-bold hover:bg-verdeMedio transition">Ingresar</button>
             </div>
 
-            <!-- Panel de Administración e Inventario -->
+            <!-- Panel de Administración -->
             <div id="dashboard-container" class="hidden space-y-6">
                 <h3 class="text-xl font-bold text-slate-800 border-b pb-2 flex items-center justify-between">
                     <span>Panel de Control & Promociones</span>
                     <span class="text-xs bg-amarilloLogo text-verdeOscuro px-2 py-1 rounded font-bold">Admin Activo</span>
                 </h3>
 
-                <!-- CONTROL MAESTRO DE MODO PÁGINA -->
+                <!-- CONTROL MODO EXPECTATIVA -->
                 <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl flex items-center justify-between">
                     <div>
                         <h4 class="font-bold text-amber-900 text-xs">Estado de la Página Pública:</h4>
@@ -206,7 +206,7 @@
                     <button onclick="cambiarTabAdmin('proveedores')" id="tab-btn-proveedores" class="bg-gray-200 text-slate-700 px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap">Proveedores</button>
                 </div>
                 
-                <!-- SECCIÓN AGENTE DE IA PARA REDES SOCIALES -->
+                <!-- SECCIÓN AGENTE DE IA REDES -->
                 <div id="tab-ia-redes" class="hidden space-y-4">
                     <div class="bg-gradient-to-br from-slate-900 to-verdeOscuro p-4 rounded-xl text-white space-y-3 shadow-lg border border-emerald-500/30">
                         <div class="flex items-center gap-2 border-b border-emerald-500/30 pb-2">
@@ -261,7 +261,6 @@
                         </button>
                     </div>
 
-                    <!-- Resultado de la IA -->
                     <div id="ia-resultado-container" class="hidden bg-white p-4 rounded-xl border border-slate-200 space-y-3">
                         <div class="flex justify-between items-center border-b pb-2">
                             <h5 class="font-bold text-slate-700 text-xs flex items-center gap-2">
@@ -288,7 +287,7 @@
                     </div>
                 </div>
 
-                <!-- SECCIÓN 1: PRODUCTOS Y STOCK -->
+                <!-- SECCIÓN PRODUCTOS Y STOCK -->
                 <div id="tab-productos" class="space-y-4">
                     <div class="bg-slate-50 p-4 rounded-xl border space-y-2">
                         <h4 class="font-bold text-slate-700 text-sm" id="titulo-form-producto">Registrar Nuevo Producto / Stock Inicial</h4>
@@ -306,7 +305,6 @@
                         
                         <div class="flex gap-2">
                             <button id="btn-guardar-prod" onclick="guardarNuevoProducto()" class="flex-1 bg-verdeOscuro text-amarilloLogo py-2 rounded-lg font-bold hover:bg-verdeMedio transition text-sm">Guardar en Inventario</button>
-                            <button id="btn-cancelar-edit" onclick="cancelarEdicion()" class="hidden bg-gray-400 text-white px-4 py-2 rounded-lg font-bold hover:bg-gray-500 transition text-sm">Cancelar</button>
                         </div>
                     </div>
                     
@@ -326,7 +324,7 @@
                     </div>
                 </div>
 
-                <!-- SECCIÓN 2: GESTIÓN DE BANNERS (CARRUSEL) -->
+                <!-- SECCIÓN GESTIÓN DE BANNERS -->
                 <div id="tab-banners" class="hidden space-y-4">
                     <div class="bg-slate-50 p-4 rounded-xl border space-y-3">
                         <h4 class="font-bold text-slate-700 text-sm">Agregar Banner Promocional al Carrusel</h4>
@@ -341,17 +339,12 @@
                     </div>
                 </div>
 
-                <!-- SECCIÓN 3: CATEGORÍAS -->
+                <!-- SECCIÓN CATEGORÍAS -->
                 <div id="tab-categorias" class="hidden space-y-4">
                     <div class="bg-slate-50 p-4 rounded-xl border space-y-3">
-                        <h4 class="font-bold text-slate-700 text-sm" id="titulo-form-cat">Agregar Nueva Categoría</h4>
-                        <input type="hidden" id="edit-cat-id" value="">
+                        <h4 class="font-bold text-slate-700 text-sm">Agregar Nueva Categoría</h4>
                         <input type="text" id="nueva-categoria-input" placeholder="Nombre de la categoría (Ej. Bolsas Plásticas)" class="w-full border rounded-lg px-3 py-2 text-sm">
-                        
-                        <div class="flex gap-2">
-                            <button id="btn-guardar-cat" onclick="guardarCategoria()" class="flex-1 bg-verdeOscuro text-amarilloLogo py-2 rounded-lg font-bold hover:bg-verdeMedio transition text-sm">Guardar Categoría</button>
-                            <button id="btn-cancelar-cat" onclick="cancelarEdicionCat()" class="hidden bg-gray-400 text-white px-4 py-2 rounded-lg font-bold hover:bg-gray-500 transition text-sm">Cancelar</button>
-                        </div>
+                        <button onclick="guardarCategoria()" class="w-full bg-verdeOscuro text-amarilloLogo py-2 rounded-lg font-bold hover:bg-verdeMedio transition text-sm">Guardar Categoría</button>
                     </div>
                     <div class="bg-white p-3 rounded-xl border space-y-2">
                         <h4 class="font-bold text-slate-700 text-xs mb-2">Categorías Registradas:</h4>
@@ -359,7 +352,7 @@
                     </div>
                 </div>
 
-                <!-- SECCIÓN 4: ENTRADAS Y SALIDAS -->
+                <!-- SECCIÓN ENTRADAS Y SALIDAS -->
                 <div id="tab-movimientos" class="hidden space-y-4">
                     <div class="bg-slate-50 p-4 rounded-xl border space-y-3">
                         <h4 class="font-bold text-slate-700 text-sm">Registrar Entrada (Compra) o Salida (Venta Física)</h4>
@@ -376,7 +369,7 @@
                     </div>
                 </div>
 
-                <!-- SECCIÓN 5: PROVEEDORES -->
+                <!-- SECCIÓN PROVEEDORES -->
                 <div id="tab-proveedores" class="hidden space-y-4">
                     <div class="bg-slate-50 p-4 rounded-xl border space-y-3">
                         <h4 class="font-bold text-slate-700 text-sm">Registrar Proveedor</h4>
@@ -392,7 +385,7 @@
         </div>
     </div>
 
-    <!-- Scripts de Firebase y Lógica Extendida -->
+    <!-- Firebase y Lógica JavaScript -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
         import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, setDoc, getDoc, increment } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
@@ -417,6 +410,7 @@
         let intervaloCarrusel = null;
         let modoExpectativaActivo = false;
 
+        // Carga inicial
         window.addEventListener('DOMContentLoaded', async () => {
             await verificarModoExpectativaPublico();
             await cargarBannersPublicos();
@@ -443,7 +437,7 @@
                     if(vistaTerminada) vistaTerminada.classList.remove('hidden');
                 }
             } catch(e) {
-                console.log("Modo predeterminado activo");
+                console.log("Servidor cargado en modo estándar");
             }
         }
 
@@ -467,7 +461,7 @@
 
                 renderizarCarrusel();
             } catch(e) {
-                console.error("Error al cargar banners", e);
+                console.error("Error cargando banners:", e);
             }
         }
 
@@ -480,17 +474,17 @@
             dotsContainer.innerHTML = '';
 
             bannersGlobales.forEach((b, index) => {
-                const linkWrapperOpen = b.link ? `<a href="${b.link}" target="_blank" class="block w-full h-full relative">` : `<div class="w-full h-full relative">`;
-                const linkWrapperClose = b.link ? `</a>` : `</div>`;
+                const linkOpen = b.link ? `<a href="${b.link}" target="_blank" class="block w-full h-full relative">` : `<div class="w-full h-full relative">`;
+                const linkClose = b.link ? `</a>` : `</div>`;
 
                 container.innerHTML += `
                     <div class="min-w-full h-full relative flex-shrink-0 flex items-center justify-center bg-verdeOscuro">
-                        ${linkWrapperOpen}
+                        ${linkOpen}
                             <img src="${b.imagen}" alt="${b.titulo || 'Promoción'}" class="w-full h-full object-contain">
                             <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 text-white">
                                 <h3 class="text-sm sm:text-lg font-bold text-amarilloLogo">${b.titulo || ''}</h3>
                             </div>
-                        ${linkWrapperClose}
+                        ${linkClose}
                     </div>
                 `;
 
@@ -558,13 +552,13 @@
                 }
 
                 querySnapshot.forEach(docSnap => {
-                    const data = docSnap.data();
-                    productosGlobales.push({ id: docSnap.id, ...data });
+                    productosGlobales.push({ id: docSnap.id, ...docSnap.data() });
                 });
 
                 renderizarProductos(productosGlobales);
             } catch(e) {
-                console.error("Error al cargar catálogo", e);
+                console.error("Error al cargar productos:", e);
+                gridPublico.innerHTML = '<p class="text-red-500 text-center col-span-full py-12">Error al conectar con la base de datos.</p>';
             }
         }
 
@@ -572,6 +566,11 @@
             const gridPublico = document.getElementById('grid-catalogo-publico');
             if(!gridPublico) return;
             gridPublico.innerHTML = '';
+
+            if(lista.length === 0) {
+                gridPublico.innerHTML = '<p class="text-slate-500 text-center col-span-full py-12">No se encontraron productos coincidentes.</p>';
+                return;
+            }
 
             lista.forEach(p => {
                 const precioNum = parseFloat(p.precio) || 0;
@@ -634,8 +633,6 @@
 
         window.generarCopyIA = function() {
             const red = document.getElementById('ia-red-social').value;
-            const objetivo = document.getElementById('ia-objetivo').value;
-            const tono = document.getElementById('ia-tono').value;
             const detalles = document.getElementById('ia-detalles-extra').value.trim();
             const container = document.getElementById('ia-resultado-container');
             const output = document.getElementById('ia-output-texto');
@@ -643,26 +640,11 @@
             let promptBase = "";
 
             if(red === "WhatsApp") {
-                promptBase = `🟢 ¡ATENCIÓN SANTA ANA! 📦\n\n`;
-                promptBase += `En *Desechables Básicos* tenemos lo que tu negocio necesita:\n`;
-                promptBase += `${detalles ? detalles : "Vasos, bandejas, platos y bolsas de alta calidad al mejor precio."}\n\n`;
-                promptBase += `🚀 Cotiza tu pedido al por mayor o detalle hoy mismo.\n`;
-                promptBase += `📲 Escríbenos directamente dando clic aquí: https://wa.me/50368483933\n\n`;
-                promptBase += `📍 Visítanos: Urb. Santa Ana Norte, Polígono 15 #7.`;
+                promptBase = `🟢 ¡ATENCIÓN SANTA ANA! 📦\n\nEn *Desechables Básicos* tenemos lo que tu negocio necesita:\n${detalles ? detalles : "Vasos, bandejas, platos y bolsas de alta calidad al mejor precio."}\n\n🚀 Cotiza tu pedido al por mayor o detalle hoy mismo.\n📲 Escríbenos directamente: https://wa.me/50368483933\n\n📍 Visítanos: Urb. Santa Ana Norte, Polígono 15 #7.`;
             } else if(red === "Instagram") {
-                promptBase = `✨ Calidad, variedad y los mejores precios en un solo lugar. ✨\n\n`;
-                promptBase += `Si tienes un restaurante, pupusería o evento en Santa Ana, ¡somos tus aliados estratégicos! 🍽️🥤\n\n`;
-                promptBase += `📌 ${detalles ? detalles : "Mantenemos stock completo de empaques y desechables."}\n\n`;
-                promptBase += `Haz tu pedido por DM o al WhatsApp 📲 6848-3933.\n\n`;
-                promptBase += `#DesechablesBásicos #SantaAnaSV #ElSalvador #PupuseriasSV #Empaques #NegociosSV #SantaAnaNorte`;
-            } else { // Facebook
-                promptBase = `📢 ¡ABASTECE TU NEGOCIO AL MEJOR PRECIO EN SANTA ANA! 📦🎉\n\n`;
-                promptBase += `En **Desechables Básicos** te ofrecemos soluciones completas para tu negocio o evento.\n\n`;
-                promptBase += `👉 ${detalles ? detalles : "Servilletas, vasos foam, bandejas, aluminio y mucho más."}\n\n`;
-                promptBase += `✅ Venta al por mayor y detalle\n`;
-                promptBase += `✅ Excelente atención y precios competitivos\n\n`;
-                promptBase += `📍 Nos encontramos en: Urbanización Santa Ana Norte, Polígono 15 #7.\n`;
-                promptBase += `📲 ¡Haz tu pedido inmediato por WhatsApp aquí!: https://wa.me/50368483933`;
+                promptBase = `✨ Calidad, variedad y los mejores precios en un solo lugar. ✨\n\nSi tienes un restaurante, pupusería o evento en Santa Ana, ¡somos tus aliados! 🍽️🥤\n\n📌 ${detalles ? detalles : "Mantenemos stock completo de empaques y desechables."}\n\nHaz tu pedido al WhatsApp 📲 6848-3933.\n\n#DesechablesBásicos #SantaAnaSV #ElSalvador #PupuseriasSV`;
+            } else {
+                promptBase = `📢 ¡ABASTECE TU NEGOCIO AL MEJOR PRECIO EN SANTA ANA! 📦🎉\n\nEn **Desechables Básicos** te ofrecemos soluciones completas para tu negocio o evento.\n\n👉 ${detalles ? detalles : "Servilletas, vasos foam, bandejas, aluminio y mucho más."}\n\n✅ Venta al por mayor y detalle\n✅ Excelente atención y precios competitivos\n\n📍 Urbanización Santa Ana Norte, Polígono 15 #7.\n📲 WhatsApp: https://wa.me/50368483933`;
             }
 
             output.value = promptBase;
@@ -672,9 +654,8 @@
         window.copiarCopyIA = function() {
             const copyText = document.getElementById("ia-output-texto");
             copyText.select();
-            copyText.setSelectionRange(0, 99999);
             navigator.clipboard.writeText(copyText.value);
-            alert("📋 ¡Publicación copiada al portapapeles! Ahora puedes pegarla en tus redes sociales.");
+            alert("📋 ¡Publicación copiada al portapapeles!");
         }
 
         async function cargarBannersAdmin() {
@@ -691,7 +672,7 @@
                     const b = docSnap.data();
                     lista.innerHTML += `
                         <div class="flex justify-between items-center border-b py-1.5">
-                            <div><b>${b.titulo || 'Sin título'}</b><br><span class="text-[10px] text-gray-400">${b.imagen}</span></div>
+                            <div><b>${b.titulo || 'Sin título'}</b></div>
                             <button onclick="eliminarBanner('${docSnap.id}')" class="bg-red-500 text-white px-2 py-1 rounded text-[10px] font-bold">Eliminar</button>
                         </div>
                     `;
@@ -704,31 +685,28 @@
             const imagen = document.getElementById('banner-imagen').value.trim();
             const link = document.getElementById('banner-link').value.trim();
 
-            if(!imagen) return alert('⚠️ Ingresa al menos la URL de la imagen del banner.');
+            if(!imagen) return alert('⚠️ Ingresa la URL de la imagen del banner.');
 
             try {
                 await addDoc(collection(db, "banners"), { titulo, imagen, link, fecha: new Date() });
-                alert('✅ Banner guardado con éxito.');
+                alert('✅ Banner guardado.');
                 document.getElementById('banner-titulo').value = '';
                 document.getElementById('banner-imagen').value = '';
                 document.getElementById('banner-link').value = '';
                 cargarBannersAdmin();
                 cargarBannersPublicos();
             } catch(e) {
-                alert('❌ Error al guardar el banner.');
+                alert('❌ Error al guardar.');
             }
         }
 
         window.eliminarBanner = async function(id) {
-            if(!confirm('¿Estás seguro de eliminar este banner del carrusel?')) return;
+            if(!confirm('¿Eliminar este banner?')) return;
             try {
                 await deleteDoc(doc(db, "banners", id));
-                alert('✅ Banner eliminado.');
                 cargarBannersAdmin();
                 cargarBannersPublicos();
-            } catch(e) {
-                alert('❌ Error al eliminar banner.');
-            }
+            } catch(e) { alert('❌ Error al eliminar banner.'); }
         }
 
         async function actualizarBotonExpectativaAdmin() {
@@ -740,7 +718,7 @@
                     modoExpectativaActivo = configSnap.data().expectativa || false;
                 }
                 if(btn) {
-                    btn.innerText = modoExpectativaActivo ? "⚠️ Desactivar Expectativa (Mostrar Tienda)" : "✅ Activar Vista Expectativa (Próximamente)";
+                    btn.innerText = modoExpectativaActivo ? "⚠️ Desactivar Expectativa" : "✅ Activar Expectativa";
                 }
             } catch(e) { console.log(e); }
         }
@@ -752,10 +730,8 @@
                 await setDoc(configRef, { expectativa: modoExpectativaActivo });
                 await actualizarBotonExpectativaAdmin();
                 await verificarModoExpectativaPublico();
-                alert(`✅ El modo de la página ha cambiado correctamente.`);
-            } catch(e) {
-                alert('❌ Error al cambiar el modo.');
-            }
+                alert(`✅ El modo de la página ha cambiado.`);
+            } catch(e) { alert('❌ Error al cambiar el modo.'); }
         }
 
         async function cargarCategorias() {
