@@ -44,8 +44,8 @@
                 </div>
             </div>
             <div class="flex items-center gap-4">
-                <a href="https://wa.me/50368483933?text=Hola,%20vengo%20de%20su%20página%20web%20y%20quiero%20hacer%20un%20pedido" target="_blank" class="bg-amarilloLogo hover:bg-amarilloHover text-verdeOscuro font-bold px-4 py-2 rounded-lg text-sm transition flex items-center gap-2 shadow">
-                    <i class="fa-brands fa-whatsapp text-base"></i> <span class="hidden sm:inline">Pedidos</span>
+                <a id="link-wa-header" href="https://wa.me/50374792587?text=Hola%20Lety,%20vengo%20de%20su%20página%20web%20y%20quiero%20hacer%20un%20pedido" target="_blank" class="bg-amarilloLogo hover:bg-amarilloHover text-verdeOscuro font-bold px-4 py-2 rounded-lg text-sm transition flex items-center gap-2 shadow">
+                    <i class="fa-brands fa-whatsapp text-base"></i> <span class="hidden sm:inline" id="texto-wa-header">Pedidos con Lety</span>
                 </a>
             </div>
         </div>
@@ -69,7 +69,7 @@
                 </div>
 
                 <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row justify-center gap-4">
-                    <a href="https://wa.me/50368483933?text=Hola,%20vengo%20de%20su%20página%20web%20y%20quiero%20hacer%20un%20pedido" target="_blank" class="bg-verdeOscuro hover:bg-verdeMedio text-amarilloLogo font-bold px-6 py-3 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
+                    <a id="link-wa-expectativa" href="https://wa.me/50374792587?text=Hola%20Lety,%20vengo%20de%20su%20página%20web%20y%20quiero%20hacer%20un%20pedido" target="_blank" class="bg-verdeOscuro hover:bg-verdeMedio text-amarilloLogo font-bold px-6 py-3 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
                         <i class="fa-brands fa-whatsapp text-lg"></i> Consultar por WhatsApp
                     </a>
                 </div>
@@ -142,7 +142,7 @@
             <div>
                 <h3 class="text-amarilloLogo font-bold text-lg mb-2">DESECHABLES BÁSICOS</h3>
                 <p class="text-xs text-gray-300 mb-1"><i class="fa-solid fa-location-dot text-amarilloLogo"></i> Urbanización Santa Ana Norte, Polígono 15 #7</p>
-                <p class="text-xs text-gray-300"><i class="fa-solid fa-phone text-amarilloLogo"></i> Pedidos y WhatsApp: 6848-3933</p>
+                <p class="text-xs text-gray-300"><i class="fa-solid fa-phone text-amarilloLogo"></i> <span id="footer-telefono-texto">WhatsApp Lety: +503 7479-2587</span></p>
             </div>
             
             <div class="flex flex-col items-center justify-center">
@@ -154,8 +154,8 @@
             </div>
 
             <div class="flex md:justify-end">
-                <a href="https://wa.me/50368483933?text=Hola,%20vengo%20de%20su%20página%20web%20y%20quiero%20hacer%20un%20pedido" target="_blank" class="bg-amarilloLogo hover:bg-amarilloHover text-verdeOscuro font-bold px-6 py-3 rounded-xl shadow transition flex items-center gap-2 text-sm">
-                    <i class="fa-brands fa-whatsapp text-lg"></i> Chatear por WhatsApp
+                <a id="link-wa-footer" href="https://wa.me/50374792587?text=Hola%20Lety,%20vengo%20de%20su%20página%20web%20y%20quiero%20hacer%20un%20pedido" target="_blank" class="bg-amarilloLogo hover:bg-amarilloHover text-verdeOscuro font-bold px-6 py-3 rounded-xl shadow transition flex items-center gap-2 text-sm">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> <span id="footer-btn-texto">Chatear con Lety</span>
                 </a>
             </div>
         </div>
@@ -177,21 +177,41 @@
             </div>
 
             <!-- Panel de Administración -->
-            <div id="dashboard-container" class="hidden space-y-6">
+            <div id="dashboard-container" class="hidden space-y-5">
                 <h3 class="text-xl font-bold text-slate-800 border-b pb-2 flex items-center justify-between">
                     <span>Panel de Control & Promociones</span>
                     <span class="text-xs bg-amarilloLogo text-verdeOscuro px-2 py-1 rounded font-bold">Admin Activo</span>
                 </h3>
 
-                <!-- CONTROL MODO EXPECTATIVA -->
-                <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl flex items-center justify-between">
-                    <div>
-                        <h4 class="font-bold text-amber-900 text-xs">Estado de la Página Pública:</h4>
-                        <p class="text-[11px] text-amber-700">Activa o desactiva la vista de expectativa ("Próximamente").</p>
+                <!-- CONTROLES GENERALES: MODO EXPECTATIVA Y WHATSAPP DE ATENCIÓN -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <!-- Control Modo Expectativa -->
+                    <div class="bg-amber-50 border border-amber-200 p-3 rounded-xl flex flex-col justify-between gap-2">
+                        <div>
+                            <h4 class="font-bold text-amber-900 text-xs">Estado de la Página Pública:</h4>
+                            <p class="text-[11px] text-amber-700">Activa o desactiva la vista "Próximamente".</p>
+                        </div>
+                        <button id="btn-toggle-expectativa" onclick="alternarModoExpectativa()" class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition shadow w-full">
+                            Cargando estado...
+                        </button>
                     </div>
-                    <button id="btn-toggle-expectativa" onclick="alternarModoExpectativa()" class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition shadow">
-                        Cargando estado...
-                    </button>
+
+                    <!-- Control Número de WhatsApp -->
+                    <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl space-y-2">
+                        <div>
+                            <h4 class="font-bold text-emerald-900 text-xs flex items-center gap-1">
+                                <i class="fa-brands fa-whatsapp text-emerald-600 text-sm"></i> WhatsApp de Atención / Agente
+                            </h4>
+                            <p class="text-[11px] text-emerald-700">Todos los botones dirigirán a este número.</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <input type="text" id="config-wa-agente" placeholder="Agente (Ej: Lety)" value="Lety" class="border border-emerald-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none">
+                            <input type="text" id="config-wa-numero" placeholder="50374792587" value="50374792587" class="border border-emerald-300 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none">
+                        </div>
+                        <button onclick="guardarConfigWhatsapp()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition shadow w-full">
+                            Guardar WhatsApp
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Pestañas del Panel -->
@@ -410,21 +430,68 @@
         let intervaloCarrusel = null;
         let modoExpectativaActivo = false;
 
+        // Configuración global de WhatsApp (Por defecto Lety)
+        let whatsappNumeroGlobal = "50374792587";
+        let whatsappAgenteGlobal = "Lety";
+
+        function formatearTelefonoVisual(numero) {
+            const limpio = numero.replace(/\D/g, '');
+            if (limpio.length === 11 && limpio.startsWith('503')) {
+                return `+503 ${limpio.slice(3, 7)}-${limpio.slice(7)}`;
+            } else if (limpio.length === 8) {
+                return `+503 ${limpio.slice(0, 4)}-${limpio.slice(4)}`;
+            }
+            return `+${limpio}`;
+        }
+
+        function aplicarConfigWhatsappEnUI() {
+            const numLimpio = whatsappNumeroGlobal.replace(/\D/g, '');
+            const nombre = whatsappAgenteGlobal.trim();
+            const saludo = nombre ? `Hola ${nombre},` : `Hola,`;
+            const urlBase = `https://wa.me/${numLimpio}?text=${encodeURIComponent(saludo + ' vengo de su página web y quiero hacer un pedido')}`;
+            const telVisual = formatearTelefonoVisual(numLimpio);
+
+            // Actualizar enlaces fijos
+            const linkHeader = document.getElementById('link-wa-header');
+            const textoHeader = document.getElementById('texto-wa-header');
+            const linkExpectativa = document.getElementById('link-wa-expectativa');
+            const linkFooter = document.getElementById('link-wa-footer');
+            const footerTelTexto = document.getElementById('footer-telefono-texto');
+            const footerBtnTexto = document.getElementById('footer-btn-texto');
+
+            if (linkHeader) linkHeader.href = urlBase;
+            if (textoHeader) textoHeader.innerText = nombre ? `Pedidos con ${nombre}` : 'Hacer Pedido';
+            if (linkExpectativa) linkExpectativa.href = urlBase;
+            if (linkFooter) linkFooter.href = urlBase;
+            if (footerTelTexto) footerTelTexto.innerText = nombre ? `WhatsApp ${nombre}: ${telVisual}` : `WhatsApp: ${telVisual}`;
+            if (footerBtnTexto) footerBtnTexto.innerText = nombre ? `Chatear con ${nombre}` : 'Chatear por WhatsApp';
+
+            // Actualizar inputs en el panel admin si existen
+            const inputAgente = document.getElementById('config-wa-agente');
+            const inputNumero = document.getElementById('config-wa-numero');
+            if (inputAgente) inputAgente.value = nombre;
+            if (inputNumero) inputNumero.value = numLimpio;
+
+            // Re-renderizar productos si ya están cargados para actualizar sus enlaces
+            if (productosGlobales.length > 0) {
+                renderizarProductos(productosGlobales);
+            }
+        }
+
         // Carga inicial
         window.addEventListener('DOMContentLoaded', async () => {
-            // Verifica si la URL tiene ?admin=1
             const paramsURL = new URLSearchParams(window.location.search);
             if (paramsURL.get('admin') === '1') {
                 abrirAdminModal();
             }
 
-            await verificarModoExpectativaPublico();
+            await cargarConfiguracionSitio();
             await cargarBannersPublicos();
             await cargarCatalogoPublico();
             iniciarAutoplayCarrusel();
         });
 
-        async function verificarModoExpectativaPublico() {
+        async function cargarConfiguracionSitio() {
             try {
                 const configRef = doc(db, "configuracion", "sitio");
                 const configSnap = await getDoc(configRef);
@@ -432,8 +499,13 @@
                 const vistaTerminada = document.getElementById('vista-terminada');
 
                 if (configSnap.exists()) {
-                    modoExpectativaActivo = configSnap.data().expectativa || false;
+                    const data = configSnap.data();
+                    modoExpectativaActivo = data.expectativa || false;
+                    if (data.whatsappNumero) whatsappNumeroGlobal = data.whatsappNumero;
+                    if (data.whatsappAgente !== undefined) whatsappAgenteGlobal = data.whatsappAgente;
                 }
+
+                aplicarConfigWhatsappEnUI();
 
                 if (modoExpectativaActivo) {
                     if(vistaExpectativa) vistaExpectativa.classList.remove('hidden');
@@ -443,7 +515,37 @@
                     if(vistaTerminada) vistaTerminada.classList.remove('hidden');
                 }
             } catch(e) {
+                aplicarConfigWhatsappEnUI();
                 console.log("Servidor cargado en modo estándar");
+            }
+        }
+
+        window.guardarConfigWhatsapp = async function() {
+            const agenteInput = document.getElementById('config-wa-agente').value.trim();
+            let numeroInput = document.getElementById('config-wa-numero').value.replace(/\D/g, '');
+
+            if (!numeroInput || numeroInput.length < 8) {
+                return alert('⚠️ Ingresa un número de WhatsApp válido (ej: 50374792587).');
+            }
+
+            // Si ponen 8 dígitos de El Salvador, agregar 503 automáticamente
+            if (numeroInput.length === 8) {
+                numeroInput = '503' + numeroInput;
+            }
+
+            try {
+                const configRef = doc(db, "configuracion", "sitio");
+                await setDoc(configRef, {
+                    whatsappNumero: numeroInput,
+                    whatsappAgente: agenteInput
+                }, { merge: true });
+
+                whatsappNumeroGlobal = numeroInput;
+                whatsappAgenteGlobal = agenteInput;
+                aplicarConfigWhatsappEnUI();
+                alert(`✅ WhatsApp actualizado a: ${agenteInput ? agenteInput + ' (' + formatearTelefonoVisual(numeroInput) + ')' : formatearTelefonoVisual(numeroInput)}`);
+            } catch (e) {
+                alert('❌ Error al guardar el número de WhatsApp.');
             }
         }
 
@@ -457,7 +559,7 @@
 
                 if (querySnapshot.empty) {
                     bannersGlobales = [
-                        { titulo: "¡Celebra y Ahorra en Desechables Básicos!", imagen: "https://iili.io/n52eJNn.jpg", link: "https://wa.me/50368483933" }
+                        { titulo: "¡Celebra y Ahorra en Desechables Básicos!", imagen: "https://iili.io/n52eJNn.jpg", link: `https://wa.me/${whatsappNumeroGlobal}` }
                     ];
                 } else {
                     querySnapshot.forEach(docSnap => {
@@ -578,10 +680,14 @@
                 return;
             }
 
+            const numLimpio = whatsappNumeroGlobal.replace(/\D/g, '');
+            const saludo = whatsappAgenteGlobal ? `Hola ${whatsappAgenteGlobal},` : `Hola,`;
+
             lista.forEach(p => {
                 const precioNum = parseFloat(p.precio) || 0;
                 const imagenDefault = "https://iili.io/n52eJNn.jpg";
                 const img = p.imagen && p.imagen.trim() !== "" ? p.imagen : imagenDefault;
+                const mensaje = `${saludo} estoy interesado en el producto: ${p.nombre} (Precio: $${precioNum.toFixed(2)})`;
 
                 gridPublico.innerHTML += `
                     <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden flex flex-col transition transform hover:-translate-y-1">
@@ -594,7 +700,7 @@
                                 <h3 class="font-bold text-slate-800 text-base mt-1">${p.nombre}</h3>
                                 <p class="text-green-700 font-extrabold text-lg mt-1">$${precioNum.toFixed(2)}</p>
                             </div>
-                            <a href="https://wa.me/50368483933?text=Hola,%20estoy%20interesado%20en%20el%20producto:%20${encodeURIComponent(p.nombre)}%20(Precio:%20$${precioNum.toFixed(2)})" target="_blank" class="w-full bg-[#132A13] text-amarilloLogo py-2 rounded-xl text-xs font-bold text-center transition flex items-center justify-center gap-2 shadow hover:bg-verdeMedio">
+                            <a href="https://wa.me/${numLimpio}?text=${encodeURIComponent(mensaje)}" target="_blank" class="w-full bg-[#132A13] text-amarilloLogo py-2 rounded-xl text-xs font-bold text-center transition flex items-center justify-center gap-2 shadow hover:bg-verdeMedio">
                                 <i class="fa-brands fa-whatsapp text-sm"></i> Pedir por WhatsApp
                             </a>
                         </div>
@@ -614,7 +720,7 @@
             await cargarCatalogoAdmin();
             await cargarBannersAdmin();
             await cargarProveedoresAdmin();
-            await actualizarBotonExpectativaAdmin();
+            await actualizarControlesAdmin();
             poblarSelectIA();
         }
 
@@ -643,14 +749,18 @@
             const container = document.getElementById('ia-resultado-container');
             const output = document.getElementById('ia-output-texto');
 
+            const numLimpio = whatsappNumeroGlobal.replace(/\D/g, '');
+            const telVisual = formatearTelefonoVisual(numLimpio);
+            const contactoTexto = whatsappAgenteGlobal ? `${whatsappAgenteGlobal} (${telVisual})` : telVisual;
+
             let promptBase = "";
 
             if(red === "WhatsApp") {
-                promptBase = `🟢 ¡ATENCIÓN SANTA ANA! 📦\n\nEn *Desechables Básicos* tenemos lo que tu negocio necesita:\n${detalles ? detalles : "Vasos, bandejas, platos y bolsas de alta calidad al mejor precio."}\n\n🚀 Cotiza tu pedido al por mayor o detalle hoy mismo.\n📲 Escríbenos directamente: https://wa.me/50368483933\n\n📍 Visítanos: Urb. Santa Ana Norte, Polígono 15 #7.`;
+                promptBase = `🟢 ¡ATENCIÓN SANTA ANA! 📦\n\nEn *Desechables Básicos* tenemos lo que tu negocio necesita:\n${detalles ? detalles : "Vasos, bandejas, platos y bolsas de alta calidad al mejor precio."}\n\n🚀 Cotiza tu pedido al por mayor o detalle hoy mismo con ${contactoTexto}.\n📲 Escríbenos directamente: https://wa.me/${numLimpio}\n\n📍 Visítanos: Urb. Santa Ana Norte, Polígono 15 #7.`;
             } else if(red === "Instagram") {
-                promptBase = `✨ Calidad, variedad y los mejores precios en un solo lugar. ✨\n\nSi tienes un restaurante, pupusería o evento en Santa Ana, ¡somos tus aliados! 🍽️🥤\n\n📌 ${detalles ? detalles : "Mantenemos stock completo de empaques y desechables."}\n\nHaz tu pedido al WhatsApp 📲 6848-3933.\n\n#DesechablesBásicos #SantaAnaSV #ElSalvador #PupuseriasSV`;
+                promptBase = `✨ Calidad, variedad y los mejores precios en un solo lugar. ✨\n\nSi tienes un restaurante, pupusería o evento en Santa Ana, ¡somos tus aliados! 🍽️🥤\n\n📌 ${detalles ? detalles : "Mantenemos stock completo de empaques y desechables."}\n\nHaz tu pedido al WhatsApp con ${contactoTexto} 📲\n\n#DesechablesBásicos #SantaAnaSV #ElSalvador #PupuseriasSV`;
             } else {
-                promptBase = `📢 ¡ABASTECE TU NEGOCIO AL MEJOR PRECIO EN SANTA ANA! 📦🎉\n\nEn **Desechables Básicos** te ofrecemos soluciones completas para tu negocio o evento.\n\n👉 ${detalles ? detalles : "Servilletas, vasos foam, bandejas, aluminio y mucho más."}\n\n✅ Venta al por mayor y detalle\n✅ Excelente atención y precios competitivos\n\n📍 Urbanización Santa Ana Norte, Polígono 15 #7.\n📲 WhatsApp: https://wa.me/50368483933`;
+                promptBase = `📢 ¡ABASTECE TU NEGOCIO AL MEJOR PRECIO EN SANTA ANA! 📦🎉\n\nEn **Desechables Básicos** te ofrecemos soluciones completas para tu negocio o evento.\n\n👉 ${detalles ? detalles : "Servilletas, vasos foam, bandejas, aluminio y mucho más."}\n\n✅ Venta al por mayor y detalle\n✅ Excelente atención y precios competitivos\n\n📍 Urbanización Santa Ana Norte, Polígono 15 #7.\n📲 WhatsApp ${contactoTexto}: https://wa.me/${numLimpio}`;
             }
 
             output.value = promptBase;
@@ -715,17 +825,21 @@
             } catch(e) { alert('❌ Error al eliminar banner.'); }
         }
 
-        async function actualizarBotonExpectativaAdmin() {
+        async function actualizarControlesAdmin() {
             const btn = document.getElementById('btn-toggle-expectativa');
             try {
                 const configRef = doc(db, "configuracion", "sitio");
                 const configSnap = await getDoc(configRef);
                 if (configSnap.exists()) {
-                    modoExpectativaActivo = configSnap.data().expectativa || false;
+                    const data = configSnap.data();
+                    modoExpectativaActivo = data.expectativa || false;
+                    if (data.whatsappNumero) whatsappNumeroGlobal = data.whatsappNumero;
+                    if (data.whatsappAgente !== undefined) whatsappAgenteGlobal = data.whatsappAgente;
                 }
                 if(btn) {
                     btn.innerText = modoExpectativaActivo ? "⚠️ Desactivar Expectativa" : "✅ Activar Expectativa";
                 }
+                aplicarConfigWhatsappEnUI();
             } catch(e) { console.log(e); }
         }
 
@@ -733,9 +847,9 @@
             try {
                 modoExpectativaActivo = !modoExpectativaActivo;
                 const configRef = doc(db, "configuracion", "sitio");
-                await setDoc(configRef, { expectativa: modoExpectativaActivo });
-                await actualizarBotonExpectativaAdmin();
-                await verificarModoExpectativaPublico();
+                await setDoc(configRef, { expectativa: modoExpectativaActivo }, { merge: true });
+                await actualizarControlesAdmin();
+                await cargarConfiguracionSitio();
                 alert(`✅ El modo de la página ha cambiado.`);
             } catch(e) { alert('❌ Error al cambiar el modo.'); }
         }
@@ -878,7 +992,7 @@
             contenedor.innerHTML += `<div class="text-right"><span class="inline-block bg-verdeOscuro text-amarilloLogo px-3 py-1 rounded">${texto}</span></div>`;
             input.value = '';
             setTimeout(() => {
-                contenedor.innerHTML += `<div class="bg-white p-3 rounded-xl shadow-sm border"><b>DB Bot:</b> Hemos registrado tu mensaje. Te atenderemos en breve por WhatsApp.</div>`;
+                contenedor.innerHTML += `<div class="bg-white p-3 rounded-xl shadow-sm border"><b>DB Bot:</b> Hemos registrado tu mensaje. ${whatsappAgenteGlobal || 'Nuestro equipo'} te atenderá en breve por WhatsApp.</div>`;
                 contenedor.scrollTop = contenedor.scrollHeight;
             }, 600);
         }
@@ -899,7 +1013,6 @@
         window.abrirAdminModal = function() { document.getElementById('modal-admin').classList.remove('hidden'); }
         window.cerrarAdminModal = function() { document.getElementById('modal-admin').classList.add('hidden'); }
 
-        // Atajo teclado: Ctrl + Shift + A
         document.addEventListener('keydown', (e) => {
             if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
                 e.preventDefault();
@@ -907,7 +1020,6 @@
             }
         });
 
-        // 5 toques rápidos en el logo
         let toquesLogo = 0;
         let temporizadorToques = null;
         const logoSecreto = document.getElementById('logo-secreto');
