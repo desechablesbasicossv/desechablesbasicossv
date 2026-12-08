@@ -34,7 +34,7 @@
     <!-- Barra Superior -->
     <header class="bg-verdeOscuro text-white shadow-md border-b border-verdeMedio sticky top-0 z-30">
         <div class="container mx-auto px-4 py-3 flex justify-between items-center">
-            <div class="flex items-center gap-3 cursor-pointer" onclick="location.reload()">
+            <div id="logo-secreto" class="flex items-center gap-3 cursor-pointer select-none">
                 <div class="bg-amarilloLogo text-verdeOscuro p-2 rounded-xl font-bold flex items-center justify-center shadow">
                     <i class="fa-solid fa-store text-xl"></i>
                 </div>
@@ -44,9 +44,9 @@
                 </div>
             </div>
             <div class="flex items-center gap-4">
-                <button onclick="abrirAdminModal()" class="bg-amarilloLogo hover:bg-amarilloHover text-verdeOscuro font-bold px-4 py-2 rounded-lg text-sm transition flex items-center gap-2 shadow">
-                    <i class="fa-solid fa-lock"></i> Panel Admin
-                </button>
+                <a href="https://wa.me/50368483933?text=Hola,%20vengo%20de%20su%20página%20web%20y%20quiero%20hacer%20un%20pedido" target="_blank" class="bg-amarilloLogo hover:bg-amarilloHover text-verdeOscuro font-bold px-4 py-2 rounded-lg text-sm transition flex items-center gap-2 shadow">
+                    <i class="fa-brands fa-whatsapp text-base"></i> <span class="hidden sm:inline">Pedidos</span>
+                </a>
             </div>
         </div>
     </header>
@@ -164,7 +164,7 @@
         </div>
     </footer>
 
-    <!-- MODAL PANEL ADMIN -->
+    <!-- MODAL PANEL ADMIN (OCULTO) -->
     <div id="modal-admin" class="fixed inset-0 bg-black/60 hidden flex justify-center items-center z-50 p-4">
         <div class="bg-white rounded-xl shadow-xl max-w-3xl w-full p-6 relative max-h-[90vh] overflow-y-auto">
             <button onclick="cerrarAdminModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
@@ -172,7 +172,7 @@
             <div id="login-container">
                 <h3 class="text-xl font-bold text-slate-800 mb-2">Acceso Administrador</h3>
                 <p class="text-xs text-slate-500 mb-4">Ingresa la clave para gestionar inventario, banners y configuración.</p>
-                <input type="password" id="admin-pass" placeholder="Clave de acceso" class="w-full border rounded-lg px-4 py-2 mb-4 text-sm focus:outline-none focus:ring-2 focus:ring-verdeOscuro">
+                <input type="password" id="admin-pass" placeholder="Clave de acceso" onkeypress="if(event.key==='Enter') verificarAdmin()" class="w-full border rounded-lg px-4 py-2 mb-4 text-sm focus:outline-none focus:ring-2 focus:ring-verdeOscuro">
                 <button onclick="verificarAdmin()" class="w-full bg-verdeOscuro text-amarilloLogo py-2 rounded-lg font-bold hover:bg-verdeMedio transition">Ingresar</button>
             </div>
 
@@ -412,6 +412,12 @@
 
         // Carga inicial
         window.addEventListener('DOMContentLoaded', async () => {
+            // Verifica si la URL tiene ?admin=1
+            const paramsURL = new URLSearchParams(window.location.search);
+            if (paramsURL.get('admin') === '1') {
+                abrirAdminModal();
+            }
+
             await verificarModoExpectativaPublico();
             await cargarBannersPublicos();
             await cargarCatalogoPublico();
@@ -889,8 +895,35 @@
             a.click();
         }
 
+        // --- ACCESOS OCULTOS AL PANEL ADMIN ---
         window.abrirAdminModal = function() { document.getElementById('modal-admin').classList.remove('hidden'); }
         window.cerrarAdminModal = function() { document.getElementById('modal-admin').classList.add('hidden'); }
+
+        // Atajo teclado: Ctrl + Shift + A
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+                e.preventDefault();
+                abrirAdminModal();
+            }
+        });
+
+        // 5 toques rápidos en el logo
+        let toquesLogo = 0;
+        let temporizadorToques = null;
+        const logoSecreto = document.getElementById('logo-secreto');
+        if (logoSecreto) {
+            logoSecreto.addEventListener('click', () => {
+                toquesLogo++;
+                clearTimeout(temporizadorToques);
+                if (toquesLogo >= 5) {
+                    toquesLogo = 0;
+                    abrirAdminModal();
+                } else {
+                    temporizadorToques = setTimeout(() => { toquesLogo = 0; }, 1500);
+                }
+            });
+        }
+
         window.verificarAdmin = function() {
             if(document.getElementById('admin-pass').value === 'Desechables1982') {
                 document.getElementById('login-container').classList.add('hidden');
